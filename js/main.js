@@ -42,13 +42,16 @@
 
   /* ---------- Header hides on scroll down, returns on scroll up ---------- */
   var head = document.querySelector('.site-head');
-  var lastY = window.scrollY;
+  var lastY = window.scrollY, holdUntil = 0, downRun = 0;
+  window.__holdHeader = function (ms) { holdUntil = Date.now() + ms; };
   function onScrollHead() {
     var y = window.scrollY;
     if (!head) return;
     var menuOpen = links && links.classList.contains('open');
     var panelOpen = listen && listen.classList.contains('open');
-    if (y > lastY + 6 && y > 300 && !menuOpen && !panelOpen) head.classList.add('hide');
+    if (Date.now() < holdUntil) { lastY = y; return; }
+    if (y > lastY) downRun += y - lastY; else downRun = 0;
+    if (downRun > 120 && y > 300 && !menuOpen && !panelOpen) head.classList.add('hide');
     else if (y < lastY - 6) head.classList.remove('hide');
     lastY = y;
   }
@@ -73,15 +76,13 @@
     var top = el('line', { x1: x0, y1: 15, x2: 90, y2: 15, stroke: '#D3AF37', 'stroke-width': 5, 'stroke-linecap': 'round' });
     var bot = el('line', { x1: x0, y1: 25, x2: 90, y2: 25, stroke: '#D3AF37', 'stroke-width': 5, 'stroke-linecap': 'round' });
     var bend = el('path', { d: '', fill: 'none', stroke: '#D3AF37', 'stroke-width': 5 });
+    var labelBox = tb.parentNode.querySelector('.tb-labels');
     var marks = ids.map(function (id, i) {
       var x = 90 + i * step;
-      var g = document.createElementNS(NS, 'g'); g.setAttribute('class', 'pos'); tb.appendChild(g);
-      var a = document.createElementNS(NS, 'a'); a.setAttribute('href', '#' + id); g.appendChild(a);
-      var hit = document.createElementNS(NS, 'rect');
-      ['x', x - 40, 'y', 0, 'width', 80, 'height', 52, 'fill', 'transparent'].forEach(function (v, j, arr) { if (j % 2 === 0) hit.setAttribute(v, arr[j + 1]); });
-      a.appendChild(hit);
-      var t = document.createElementNS(NS, 'text'); t.setAttribute('x', x); t.setAttribute('y', 48); t.setAttribute('text-anchor', 'middle'); t.textContent = names[i]; a.appendChild(t);
-      return { g: g, x: x, el: document.getElementById(id) };
+      el('line', { x1: x, y1: 31, x2: x, y2: 37, stroke: '#7D8FB3', 'stroke-width': 1.5 });
+      var a = document.createElement('a'); a.href = '#' + id; a.textContent = names[i];
+      a.style.left = (x / 10) + '%'; labelBox.appendChild(a);
+      return { g: a, x: x, el: document.getElementById(id) };
     });
     var nowLabel = document.querySelector('.trombone-now');
     tbUpdate = function () {
@@ -90,7 +91,7 @@
       var x = progress() >= 0.995 ? marks[marks.length - 1].x : marks[cur].x;
       top.setAttribute('x2', x); bot.setAttribute('x2', x);
       bend.setAttribute('d', 'M' + x + ' 15 Q' + (x + 12) + ' 15 ' + (x + 12) + ' 20 Q' + (x + 12) + ' 25 ' + x + ' 25');
-      marks.forEach(function (m, i) { m.g.classList.toggle('on', i === cur); });
+      marks.forEach(function (m, i) { m.g.classList.toggle('on', i === cur); if (i === cur) m.g.setAttribute('aria-current', 'true'); else m.g.removeAttribute('aria-current'); });
       if (nowLabel) nowLabel.textContent = (cur + 1) + ' · ' + names[cur];
     };
   }
@@ -180,3 +181,36 @@ document.querySelectorAll('[data-label]').forEach(function (el) {
   img.onerror = function () { el.classList.add('noimg'); };
   img.src = m[1];
 });
+
+/* Slower, eased scrolling for in-page links; the header stays put while it moves */
+(function () {
+  var head = document.querySelector('.site-head');
+  function ease(t) { return t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href*="#"]');
+    if (!a) return;
+    var url = new URL(a.href, location.href);
+    if (url.pathname !== location.pathname || !url.hash) return;
+    var target = url.hash === '#top' ? document.body : document.querySelector(url.hash);
+    if (!target) return;
+    e.preventDefault();
+    var links = document.querySelector('.nav-links'); if (links) links.classList.remove('open');
+    var offset = head ? head.offsetHeight + 12 : 0;
+    var start = window.scrollY, end = Math.max(0, target.getBoundingClientRect().top + start - offset);
+    var calm = document.documentElement.classList.contains('calm');
+    window.__holdHeader && window.__holdHeader(calm ? 400 : 1700);
+    if (head) head.classList.remove('hide');
+    if (calm) { window.scrollTo(0, end); }
+    else {
+      var dur = Math.min(1400, Math.max(700, Math.abs(end - start) * 0.6)), t0 = performance.now();
+      document.documentElement.style.scrollBehavior = 'auto';
+      (function step(now) {
+        var p = Math.min((now - t0) / dur, 1);
+        window.scrollTo(0, start + (end - start) * ease(p));
+        if (p < 1) requestAnimationFrame(step); else document.documentElement.style.scrollBehavior = '';
+      })(t0);
+    }
+    history.replaceState(null, '', url.hash);
+    setTimeout(function () { if (target.focus) { target.setAttribute('tabindex', '-1'); target.focus({ preventScroll: true }); } }, calm ? 50 : 1400);
+  });
+})();

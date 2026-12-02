@@ -240,3 +240,36 @@ html.calm .slide{transition:none;transform:translateX(0)!important}
 .noimg::after{content:attr(data-label);color:var(--gold);font-weight:600;font-size:1.125rem;text-align:center}
 .portrait.noimg::after{font-size:3rem}
 @media (max-width:900px){.with-b .head{min-height:200px}}
+.bside .cover.fit{background-size:contain;background-color:#fff}
+/* v3 fixes */
+.portrait{background-position:center top}
+.tracks{grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
+.track .cover{height:180px}
+.wave{display:flex;flex-direction:column;gap:8px;margin-top:4px}
+.wbars{display:flex;align-items:center;justify-content:space-between;height:28px}
+.wbars span{width:3px;border-radius:2px;background:var(--line-2);transform-origin:center;transition:background-color .25s ease;transition-delay:calc(var(--i) * 30ms)}
+.track:hover .wbars span,.track:focus-visible .wbars span{background:var(--navy);animation:pulse .9s ease-in-out infinite alternate;animation-delay:calc(var(--i) * -70ms)}
+@keyframes pulse{from{transform:scaleY(.55)}to{transform:scaleY(1.1)}}
+.wline{position:relative;height:4px;background:var(--tile);border-radius:2px}
+.wline i{position:absolute;left:0;top:50%;width:12px;height:12px;margin-top:-6px;border-radius:50%;background:var(--gold);border:2px solid var(--navy);transition:left 1.2s ease}
+.wline::before{content:"";position:absolute;left:0;top:0;height:4px;width:0;background:var(--navy);border-radius:2px;transition:width 1.2s ease}
+.track:hover .wline i,.track:focus-visible .wline i{left:calc(100% - 12px)}
+.track:hover .wline::before,.track:focus-visible .wline::before{width:100%}
+html.calm .wbars span{animation:none!important;transition:none}
+html.calm .wline i,html.calm .wline::before{transition:none}
+.track .bar{display:none}
+/* trombone labels */
+.trombone .wrap{height:auto;padding-top:6px;padding-bottom:6px}
+.tb{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:6px}
+.tb svg{width:100%;height:30px;display:block}
+.tb-labels{position:relative;height:22px}
+.tb-labels a{position:absolute;top:0;transform:translateX(-50%);font-size:.75rem;color:var(--muted);text-decoration:none;white-space:nowrap;line-height:22px;padding:0 4px}
+.tb-labels a.on{color:var(--navy);font-weight:600}
+.tb-labels a:hover{color:var(--gold-text)}
+html{scroll-padding-top:140px}
+@media (max-width:900px){
+  .with-a{padding-right:20px}.with-b{padding-left:20px}.with-big{padding-left:20px}
+  .tb svg{height:22px}.tb-labels{display:none}
+  .trombone .wrap{padding-top:4px;padding-bottom:4px}
+  .tracks{grid-template-columns:1fr}
+}
