@@ -2,7 +2,7 @@
 
 Static site for GitHub Pages. No build step.
 
-- Pages: index.html, banking.html, bathroom.html, about.html, b-sides.html
+- Pages: index.html, banking.html, futures.html, bathroom.html, about.html, b-sides.html
 - Styles: css/style.css · Script: js/main.js · Images: images/
 
 ## Images to add (same names, .jpg)

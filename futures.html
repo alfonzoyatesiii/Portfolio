@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Resonance: the future of entertainment · Alfonzo Yates</title>
+<meta name="description" content="A futures workshop on entertainment and media, and my individual iteration: Resonance, a haptic kit and app built for feeling a show together, from anywhere.">
+<meta property="og:title" content="Resonance: the future of entertainment · Alfonzo Yates">
+<meta property="og:description" content="A futures workshop on entertainment and media, and my individual iteration: Resonance, a haptic kit and app built for feeling a show together, from anywhere.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap">
+<link rel="stylesheet" href="css/style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%23D3AF37'/%3E%3Ccircle cx='16' cy='16' r='6' fill='%230F1F3D'/%3E%3C/svg%3E">
+<style>
+/* page-only additions */
+.photo{margin:0;display:flex;flex-direction:column;gap:8px}
+.photo img{width:100%;height:auto;border-radius:12px;border:1px solid var(--line)}
+.photo figcaption{font-size:.875rem;color:var(--muted)}
+.photos{display:grid;gap:16px;grid-template-columns:repeat(3,minmax(0,1fr))}
+.photos.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.photos.pack{grid-template-columns:minmax(0,.8fr) minmax(0,2fr)}
+.phones{display:grid;gap:18px;grid-template-columns:repeat(6,minmax(0,1fr))}
+.phones figure{margin:0;display:flex;flex-direction:column;gap:10px}
+.phones img{width:100%;height:auto;border-radius:22px;border:1px solid var(--line);box-shadow:0 10px 30px rgba(15,31,61,.10)}
+.phones figcaption{font-size:.875rem;line-height:1.45;color:var(--text)}
+.phones figcaption strong{display:block;color:var(--ink);font-size:.9375rem}
+.concept{display:grid;gap:32px;grid-template-columns:minmax(0,1fr) minmax(0,1.7fr);align-items:start}
+.steps.stack{grid-template-columns:1fr;gap:18px}
+.boards{display:grid;gap:16px;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}
+.modes{display:grid;gap:16px;grid-template-columns:repeat(3,minmax(0,1fr))}
+.modes .card h3{font-size:1.2rem}
+.modes dl{margin:0;display:flex;flex-direction:column;gap:10px}
+.modes dt{font-size:.75rem;letter-spacing:.06em;text-transform:uppercase;color:var(--gold-text);font-weight:600}
+.modes dd{margin:2px 0 0;line-height:1.55;color:var(--text)}
+.scen{display:grid;gap:16px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.scen .card p{margin:0;color:var(--text);line-height:1.6}
+.scen .card h3{font-size:1.2rem}
+.map{display:grid;gap:12px}
+.map div{display:grid;grid-template-columns:minmax(0,1fr) 28px minmax(0,1fr);gap:12px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 18px}
+.map span{color:var(--gold-text);font-weight:600;text-align:center}
+.map p{margin:0;line-height:1.5;color:var(--text)}
+.map b{color:var(--ink)}
+.quote{background:var(--navy);color:#fff;border-radius:var(--radius);padding:28px 32px;display:flex;flex-direction:column;gap:10px}
+.quote p{margin:0;font-family:'Instrument Serif',Georgia,serif;font-style:italic;font-size:1.6rem;line-height:1.3}
+.quote span{font-size:.875rem;color:var(--on-navy)}
+.mark{display:flex;align-items:center;gap:28px;flex-wrap:wrap}
+.mark svg{flex:0 0 auto}
+.ai{font-size:.875rem;color:var(--muted);margin:0}
+@media (max-width:900px){
+  .photos,.photos.two,.photos.pack,.scen,.concept,.boards,.modes{grid-template-columns:1fr}
+  .phones{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .map div{grid-template-columns:1fr;gap:4px}
+  .map span{text-align:left;transform:rotate(90deg);width:20px}
+}
+@media print{.site-head,.foot .links{display:none}.case-hero{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+<nav class="wrap nav" aria-label="Main">
+<a class="logo" href="index.html" aria-label="Alfonzo Yates, home">AY</a>
+<div class="nav-links" id="nav-links"><a href="index.html#work" aria-current="page">Work</a><a href="index.html#process">Process</a><a href="about.html">About</a><a href="b-sides.html">B-sides</a><a href="Yates_Alfonzo_Resume.pdf">Resume</a><a href="#contact">Contact</a></div>
+<div class="nav-tools">
+<button class="icon-btn" data-listen aria-expanded="false" aria-controls="listen" aria-label="Listen your way: display settings"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/></svg></button>
+<button class="icon-btn menu-btn" aria-expanded="false" aria-controls="nav-links" aria-label="Open menu"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+</div>
+</nav>
+<div class="listen" id="listen"><div class="wrap" role="group" aria-label="Listen your way">
+<strong style="margin-right:8px">Listen your way</strong>
+<button class="toggle" data-setting="contrast" aria-pressed="false">High contrast</button>
+<button class="toggle" data-setting="large" aria-pressed="false">Larger text</button>
+<button class="toggle" data-setting="calm" aria-pressed="false">Reduce motion</button>
+</div></div>
+<div class="readwave"><div class="wrap"><div class="bars" data-minutes="7" aria-hidden="true"></div><span class="left" aria-live="off"></span></div></div>
+</header>
+<main id="main">
+
+<section class="case-hero navy"><div class="wrap">
+<p class="eyebrow">Track 03 · Futures design · UX/UI</p>
+<h1>Resonance: designing a shared future for entertainment</h1>
+<p class="lead">A team futures project and co-design workshop, and my individual iteration: a haptic kit and app built for feeling a show together, wherever you are.</p>
+</div></section>
+<div class="wrap liner"><div class="card"><p class="eyebrow" style="grid-column:1/-1">Liner notes</p><dl><dt>My role</dt><dd>Signals and accessibility research, workshop Facilitator 2, concept storyboard; individually, the logo, app wireframes and packaging</dd></dl><dl><dt>Team</dt><dd>Annabelle, Rachel and me</dd></dl><dl><dt>Course</dt><dd>DESIGNTK 540, Duke Design and Technology Innovation · Fall 2026</dd></dl><dl><dt>Methods</dt><dd>Signal scanning, futures scenarios, Rose/Thorn/Bud, creative matrix, wireframing</dd></dl></div></div>
+
+<section class="narrow sec">
+<p class="eyebrow">The question</p>
+<h2 class="h2">As entertainment goes digital, what keeps it human?</h2>
+<p class="p">Our team studied where entertainment and media are heading over the next decade. We framed our opportunity as: <strong>how might we design shared entertainment experiences, with accessible technology, that bring people closer together?</strong></p>
+</section>
+
+<section class="wrap sec" style="padding-top:0">
+<p class="eyebrow">Signals I tracked</p>
+<h2 class="h2">People want the humans behind the show</h2>
+<div class="objectives">
+<div class="card"><span>Signal · Social</span><p style="margin:0;line-height:1.55">Stan culture and parasocial fandom: fans want a personal connection to the artists they follow.</p></div>
+<div class="card"><span>Signal · Ethical</span><p style="margin:0;line-height:1.55">AI music floods streaming services, yet listeners like it less. On Deezer, about 44% of daily uploads are AI-made, but AI songs get under 3% of streams.</p></div>
+<div class="card"><span>Signal · Technology</span><p style="margin:0;line-height:1.55">Travis Scott’s 2020 concert inside Fortnite drew over 12 million live viewers. Games are becoming venues.</p></div>
+<div class="card"><span>My trend</span><p style="margin:0;line-height:1.55">As entertainment gets more virtual and machine-made, people value the real people and the shared moment behind it more.</p></div>
+</div>
+</section>
+
+<section class="band"><div class="wrap sec">
+<p class="eyebrow">Two futures</p>
+<h2 class="h2">The same concert night, two ways</h2>
+<div class="scen">
+<div class="card"><h3>Scenario 1 · Digital worlds</h3><p>You log in from home and meet friends as avatars. Everyone attends the same virtual concert, but each person tunes their surroundings and senses to themselves. Afterward you log off, never having left home.</p></div>
+<div class="card"><h3>Scenario 2 · Physical integration</h3><p>You meet friends in a public space where technology is built into the architecture. Pathways light up, installations change, and the venue’s lights and visuals respond to the crowd, so the audience helps shape the show.</p></div>
+</div>
+<figure class="photo"><img src="images/fut-poster.jpg" alt="The team's workshop poster: Entertainment, with Digital Worlds on the left and Physical Integration on the right" loading="lazy" width="1600" height="1200"><figcaption>Our workshop poster, designed by a teammate.</figcaption></figure>
+</div></section>
+
+<section class="wrap sec">
+<p class="eyebrow">My research: an accessibility lens</p>
+<h2 class="h2">The technology works. Getting it is the barrier.</h2>
+<p class="p" style="max-width:820px">I noticed our signals tended to leave disabled people out, so I looked at haptic vests at live music. In a University of Brighton trial with d/Deaf, disabled and neurodivergent audiences at the Cheltenham Jazz Festival:</p>
+<div class="card stats"><div><strong>82%</strong><span>said the vest improved their appreciation of the show</span></div><div><strong>85%</strong><span>said it still felt authentic</span></div><div><strong>81%</strong><span>said it improved their sense of belonging</span></div></div>
+<p class="p" style="max-width:820px">Disney Cruise Line has also added haptic vests to its silent discos. But in both cases the vests are <strong>opt-in and request-based</strong>, so the burden falls on the guest to ask. That gap became the core of my iteration.</p>
+</section>
+
+<section class="band"><div class="wrap sec">
+<p class="eyebrow">Concept</p>
+<h2 class="h2">From one concert vest to one kit for everything</h2>
+<div class="concept">
+<div class="steps stack">
+<div><span>v1 · Concert kit</span><p>A vest and headphones so d/Deaf and sound-sensitive fans can feel the music alongside everyone else.</p></div>
+<div><span>v2 · Inclusive critique</span><p>It only helped people receive a show, in one kind of venue. It didn’t help them take part or connect.</p></div>
+<div><span>v3 · Escape room</span><p>Each piece became a “superpower” for a team puzzle, and every power reaches you through at least two senses.</p></div>
+<div><span>v4 · One kit, endless experiences</span><p>Works at concerts, movies and escape rooms. It first only activated when a group shared a space (rethought below).</p></div>
+</div>
+
+<div class="boards">
+<figure class="photo"><img src="images/fut-storyboard-escape.png" alt="Storyboard of the escape room concept: players get superpowers from glasses, headphones and gloves, then work together to free trapped teammates" loading="lazy" width="966" height="1034"><figcaption>v3 · The escape room storyboard.</figcaption></figure>
+<figure class="photo"><img src="images/fut-storyboard.png" alt="Hand-drawn storyboard: 1 Kit, Endless Experiences. Panels show the kit in an escape room, at a concert and at a movie, with a box labeled An Immersive Experience For All" loading="lazy" width="580" height="750"><figcaption>v4 · My storyboard of the iterated kit.</figcaption></figure>
+</div>
+</div>
+</div></section>
+
+<section class="wrap sec">
+<p class="eyebrow">The workshop</p>
+<h2 class="h2">Two 45-minute sessions</h2>
+<p class="p" style="max-width:820px">We ran two back-to-back workshops with 4–5 participants each. Participants judged both futures with Rose, Thorn, Bud, then built interventions on a three-column creative matrix (Technology, Community, Policy), shared their strongest ideas, and voted on the future they would rather live in. We never told them which future we preferred.</p>
+<p class="p" style="max-width:820px">As <strong>Facilitator 2</strong>, I introduced the creative matrix exercise and guided participants through it with our co-facilitator, Facilitator 3, then led the closing feedback discussion.</p>
+<div class="photos">
+<figure class="photo"><img src="images/fut-team.jpg" alt="Alfonzo and two teammates reviewing the facilitation script before the session" loading="lazy" width="1600" height="1066"><figcaption>Our team running through the script.</figcaption></figure>
+<figure class="photo"><img src="images/fut-rtb-writing.jpg" alt="Participants writing pink, blue and green sticky notes on the Rose, Thorn, Bud sheet" loading="lazy" width="1600" height="1067"><figcaption>Rose, Thorn, Bud on the table sheet.</figcaption></figure>
+<figure class="photo"><img src="images/fut-matrix-wall.jpg" alt="A facilitator placing sticky notes in the Community column of the creative matrix" loading="lazy" width="1600" height="1066"><figcaption>Building the creative matrix.</figcaption></figure>
+<figure class="photo"><img src="images/fut-table.jpg" alt="Workshop participants laughing and pointing at sticky notes around the table" loading="lazy" width="1600" height="1066"><figcaption>Teams sharing their notes.</figcaption></figure>
+<figure class="photo"><img src="images/fut-rtb-individual.jpg" alt="Two participants writing their own Rose, Thorn, Bud notes" loading="lazy" width="1066" height="1600" style="aspect-ratio:3/2;object-fit:cover;object-position:center 88%"><figcaption>Individual notes before sharing.</figcaption></figure>
+<figure class="photo"><img src="images/fut-matrix-team.jpg" alt="Alfonzo and a teammate at the matrix wall during the session" loading="lazy" width="1600" height="1066"><figcaption>Facilitating at the matrix wall.</figcaption></figure>
+</div>
+<h3 style="font-size:1.25rem;margin-top:12px">What the dry run changed</h3>
+<ul class="list">
+<li>We split teams <em>before</em> explaining the matrix, and redrew it as three columns instead of x and y axes.</li>
+<li>We planned for teams to switch scenarios halfway, so everyone could explore both futures.</li>
+<li>We gave each scenario a familiar example and added a line before each activity on how it moves the group toward its goal.</li>
+<li>We stopped sharing our own conclusions, so participants’ votes reflected their views, not ours.</li>
+</ul>
+<h3 style="font-size:1.25rem;margin-top:12px">How we pivoted during the sessions</h3>
+<p class="p" style="max-width:820px">Once the sessions started, we saw there wasn’t enough time to run the full creative matrix with a switch halfway through. Rather than rush, we gave participants more time to talk with each other. Each team stayed with one scenario, then shared its findings and interventions with the whole group before we moved to the vote. The extra discussion time led to stronger, more connected ideas.</p>
+</section>
+
+<section class="band"><div class="wrap sec">
+<p class="eyebrow">What participants told us</p>
+<h2 class="h2">Connection and safety, in either future</h2>
+<div class="photos two">
+<figure class="photo"><img src="images/fut-buds.jpg" alt="Green bud sticky notes from both workshops, such as greater audience reach and maintain in-person interaction" loading="lazy" width="1299" height="593"><figcaption>Buds (opportunities) from both workshops.</figcaption></figure>
+<figure class="photo"><img src="images/fut-interventions.jpg" alt="Purple intervention sticky notes, such as actually secure technology and a piece of technology that is not as stimulating" loading="lazy" width="1299" height="481"><figcaption>Interventions participants proposed.</figcaption></figure>
+</div>
+<div class="card stats"><div><strong>7 to 2</strong><span>voted for Physical Integration as the future they would rather live in</span></div><div><strong>2 themes</strong><span>came up in both groups: accessibility and community building</span></div></div>
+<ul class="list">
+<li><strong>Digital worlds:</strong> excitement about personalization, access and long-distance connection; worry about less in-person time and data privacy.</li>
+<li><strong>Physical integration:</strong> interest in assistive tech and active participation; worry about overstimulation, over-reliance on screens, and hacked devices.</li>
+<li><strong>Insight:</strong> technology doesn’t create connection or inclusion on its own. Participants’ “Calm Tech” idea, wearable gear that heightens an experience subtly, echoed our haptic kit.</li>
+</ul>
+<div class="quote"><p>Showing our idea right after theirs felt like we were saying ours was better.</p><span>Dry-run feedback. We kept the kit but changed when people saw it: it moved to an optional look on the way out, so participants’ work stayed at the center.</span></div>
+</div></section>
+
+<section class="wrap sec">
+<p class="eyebrow">My iteration</p>
+<h2 class="h2">Resonance: a kit made to be picked up, not requested</h2>
+<figure class="photo" style="max-width:760px"><img src="images/fut-cover.jpg" alt="The Resonance logo, an italic R in radar rings with a pulse wave, beside the name Resonance and the line Feel it together" loading="lazy" width="1760" height="880"><figcaption>Resonance, the kit I developed from our team’s concept.</figcaption></figure>
+<p class="p" style="max-width:820px">For my individual iteration, I took the kit from concept to product: a brand, a companion app and packaging. Each design choice answers something from my research or the workshop.</p>
+<div class="map">
+<div><p><b>Opt-in, request-based access</b> (my research)</p><span aria-hidden="true">→</span><p>Sold to everyone with “for all” on the box; presets for common needs built into setup.</p></div>
+<div><p><b>Overstimulation</b> (workshop thorn)</p><span aria-hidden="true">→</span><p>Calm start, a one-tap Calm mode, and intensity per sense.</p></div>
+<div><p><b>In-person connection</b> (7–2 vote)</p><span aria-hidden="true">→</span><p>Joining in the room is the default, and shared features like the group pulse need a group.</p></div>
+<div><p><b>Accessibility</b> (both groups)</p><span aria-hidden="true">→</span><p>Every cue arrives through at least two senses; you choose which leads.</p></div>
+<div><p><b>Privacy and hacking</b> (workshop thorn)</p><span aria-hidden="true">→</span><p>Movement data off by default, the kit locked to you, data cleared in 24 hours.</p></div>
+</div>
+</section>
+
+<section class="wrap sec" style="padding-top:0">
+<p class="eyebrow">Rethinking my own rule</p>
+<h2 class="h2">From “only together” to “built for together, works anywhere”</h2>
+<p class="p" style="max-width:820px">My first version only turned on when everyone shared a room. Two things made me rethink that rule. First, our participants: they found similar opportunities and concerns in both futures, and our team concluded the two scenarios aren’t mutually exclusive. That reminded me that some people simply enjoy the comfort of home, and others can’t always go out, whether because they’re sick, caring for children, or dealing with other circumstances. Second, the accessibility lens from my research: a room-only rule repeats the barrier I set out to remove. If you can’t get to the venue, you’re out, which shuts out people with limited mobility, people who can’t handle loud or crowded spaces, and anyone who lives far from the show.</p>
+<p class="p" style="max-width:820px">So I kept connection as the goal but stopped making physical presence the price of entry. The kit now has three ways to join.</p>
+<div class="modes">
+<div class="card"><h3>In the room</h3><dl><dt>Who it’s for</dt><dd>Groups at a concert, movie or game night.</dd><dt>How it works</dt><dd>Nearby kits sync to the same beat, and the venue’s crowd moments reach everyone at once.</dd><dt>Why, through an access lens</dt><dd>It keeps the in-person connection participants chose, 7 to 2, as the default, with comfort and Calm controls so the crowd never becomes too much.</dd></dl></div>
+<div class="card"><h3>Remote seat</h3><dl><dt>Who it’s for</dt><dd>People at home: people with limited mobility, chronic illness or sensory sensitivity; people who are sick or caring for children; fans who live far away; and anyone who just prefers their couch.</dd><dt>How it works</dt><dd>Join a live session online and feel the same cues as the room. Remote members appear in your group and in the live count.</dd><dt>Why, through an access lens</dt><dd>Feeling the shared moment shouldn’t depend on being able to travel, stand in a crowd or tolerate a loud venue. It also builds on our team’s earlier idea of haptic kits sent to fans who can’t attend.</dd></dl></div>
+<div class="card"><h3>Venue session</h3><dl><dt>Who it’s for</dt><dd>Laser tag, escape rooms, large venues, and experiences played solo or spread out.</dd><dt>How it works</dt><dd>The venue sets the range and gives each player their own role and feedback, even when players are far apart.</dd><dt>Why, through an access lens</dt><dd>Venues can adopt one kit for many experiences, so access is built in from the start instead of requested at a desk.</dd></dl></div>
+</div>
+<p class="p" style="max-width:820px"><strong>What still needs a group:</strong> the group pulse, crowd moments and the shared highlights recap only happen in a shared session. The kit still nudges people toward each other, but where you are and how you move are no longer requirements.</p>
+</section>
+
+<section class="band"><div class="wrap sec">
+<p class="eyebrow">Identity</p>
+<h2 class="h2">Twelve versions to one mark</h2>
+<div class="mark">
+<svg width="150" height="150" viewBox="0 0 200 200" role="img" aria-label="Resonance logo: an italic R inside radar rings and a gold ring, with a pulse wave passing behind it"><circle cx="100" cy="100" r="100" fill="#0F1F3D"/><circle cx="100" cy="100" r="70" fill="none" stroke="#24365C" stroke-width="5"/><circle cx="100" cy="100" r="48" fill="none" stroke="#24365C" stroke-width="5"/><circle cx="100" cy="100" r="26" fill="none" stroke="#24365C" stroke-width="5"/><circle cx="100" cy="100" r="92" fill="none" stroke="#D3AF37" stroke-width="7"/><path d="M8 100H20L28 80L39 122L48 88L55 100H87M108 100H145L152 112L161 78L172 120L180 100H192" fill="none" stroke="#D3AF37" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><text x="102" y="140" text-anchor="middle" font-family="'Instrument Serif', Georgia, serif" font-style="italic" font-size="124" fill="#D3AF37" stroke="#0F1F3D" stroke-width="8" stroke-linejoin="round" paint-order="stroke">R</text></svg>
+<p class="p" style="flex:1 1 320px;max-width:620px">The final mark combines the app’s group-finding radar, a pulse wave and an italic R. The wave passes behind the letter, the way a shared beat runs through a crowd. I moved through rings, a wave-shaped leg, a plain bold R, and a letterless radar before landing here.</p>
+</div>
+<figure class="photo"><img src="images/fut-logo-iterations.jpg" alt="Twelve logo versions in a row, from plain rings to the final italic R with a pulse wave inside radar rings" loading="lazy" width="2400" height="131"><figcaption>Versions 01–12, left to right. The final is outlined in gold.</figcaption></figure>
+</div></section>
+
+<section class="wrap sec">
+<p class="eyebrow">Companion app</p>
+<h2 class="h2">Six screens, from launch to live show</h2>
+<div class="phones">
+<figure><img src="images/fut-app-splash.png" alt="Launch screen with the Resonance logo and the line Feel it together" loading="lazy" width="780" height="1688"><figcaption><strong>Launch</strong>Finds your kit while the logo plays.</figcaption></figure>
+<figure><img src="images/fut-app-comfort.png" alt="Set your comfort screen with presets, sliders for vibration, sound and light, and a Calm start switch" loading="lazy" width="780" height="1688"><figcaption><strong>Set your comfort</strong>Presets, per-sense intensity, Calm start.</figcaption></figure>
+<figure><img src="images/fut-app-group.png" alt="Find your group screen showing three of four friends nearby on a radar" loading="lazy" width="780" height="1688"><figcaption><strong>Find your group</strong>Join in the room, from a remote seat, or in a venue session.</figcaption></figure>
+<figure><img src="images/fut-app-senses.png" alt="Your senses tonight screen pairing each cue with two senses" loading="lazy" width="780" height="1688"><figcaption><strong>Your senses</strong>Every cue, two ways. You pick which leads.</figcaption></figure>
+<figure><img src="images/fut-app-live.png" alt="Live session screen with a group pulse, a large Calm mode button and intensity sliders" loading="lazy" width="780" height="1688"><figcaption><strong>Live session</strong>Calm mode is one tap; pausing affects only you.</figcaption></figure>
+<figure><img src="images/fut-app-privacy.png" alt="Privacy and safety screen with movement data off by default and the kit locked to you" loading="lazy" width="780" height="1688"><figcaption><strong>Privacy and safety</strong>You decide what leaves your kit.</figcaption></figure>
+</div>
+</section>
+
+<section class="band"><div class="wrap sec">
+<p class="eyebrow">Packaging</p>
+<h2 class="h2">An immersive experience, for all</h2>
+<p class="p" style="max-width:820px">I developed the box from the sketch in my storyboard. It says “for all” and “better together, anywhere” on the front, has a raised braille strip and a QR code straight to setup, and numbers every piece inside so you can unpack by sight or touch. The quick-start card adds a physical Calm button on the vest that works without your phone.</p>
+<div class="photos pack">
+<figure class="photo"><img src="images/fut-box.png" alt="Navy box front: Resonance haptic kit, An immersive experience for all, with a braille strip and QR code" loading="lazy" width="640" height="800"><figcaption>Box front.</figcaption></figure>
+<div style="display:flex;flex-direction:column;gap:16px">
+<figure class="photo"><img src="images/fut-inside.jpg" alt="Inside the box: a lid message and a numbered tray holding the card, vest, headphones, caption glasses and gloves" loading="lazy" width="1600" height="1046"><figcaption>Inside the box: numbered, raised labels.</figcaption></figure>
+</div>
+</div>
+<figure class="photo"><img src="images/fut-quickstart.jpg" alt="Quick-start card front with three steps and back with the Calm button instructions" loading="lazy" width="1600" height="862"><figcaption>Quick-start card, front and back.</figcaption></figure>
+<p class="ai">The app wireframes and packaging were developed with AI assistance (Claude) and directed and refined by me.</p>
+</div></section>
+
+<section class="narrow sec">
+<p class="eyebrow">What I learned</p>
+<h2 class="h2">What I’d carry forward</h2>
+<ul class="list">
+<li><strong>Co-design means stepping back.</strong> Participants gave better ideas once we stopped steering them toward ours.</li>
+<li><strong>Access shouldn’t be a request.</strong> The best accessibility feature in this project is a box that says “for all.”</li>
+<li><strong>Test my own rules against my lens.</strong> “Only works together” felt essential until I asked who it shut out.</li>
+<li><strong>Time to talk is data.</strong> Giving participants a few more minutes in the second workshop led to stronger, more connected ideas.</li>
+<li><strong>Next, I’d test it.</strong> I’d put a paper prototype of the app and a real haptic vest in front of d/Deaf and sound-sensitive fans before refining further.</li>
+</ul>
+</section>
+
+<section class="wrap" style="padding-bottom:72px"><div class="nextprev">
+<a class="card" href="https://neiss-fall-dashboard.streamlit.app/" target="_blank" rel="noopener"><span>← Previous track</span><strong>Track 02 · Fall injury analysis ↗</strong></a>
+<a class="card r" href="bathroom.html"><span>Next track →</span><strong>Track 04 · Bathroom redesign</strong></a>
+</div></section>
+</main>
+<footer class="foot navy" id="contact">
+<div class="wrap">
+<p class="eyebrow">Encore</p>
+<h2>Let’s make something people can use.</h2>
+<div class="links"><a href="mailto:alfonzo.yatesiii@gmail.com">Email</a><a href="https://www.linkedin.com/in/alfonzo-yates3">LinkedIn</a><a href="https://github.com/alfonzoyatesiii">GitHub</a><a href="Yates_Alfonzo_Resume.pdf">Resume</a></div>
+<div class="base"><span>© 2026 Alfonzo Yates</span><span>Tempo 96 · Built by hand, in blue and gold</span></div>
+</div>
+</footer>
+<script src="js/main.js"></script>
+</body>
+</html>
