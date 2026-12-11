@@ -243,7 +243,7 @@ html.calm .slide{transition:none;transform:translateX(0)!important}
 .bside .cover.fit{background-size:contain;background-color:#fff}
 /* v3 fixes */
 .portrait{background-position:center top}
-.tracks{grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
+.tracks{grid-template-columns:repeat(2,minmax(0,1fr))}
 .track .cover{height:180px}
 .wave{display:flex;flex-direction:column;gap:8px;margin-top:4px}
 .wbars{display:flex;align-items:center;justify-content:space-between;height:28px}
